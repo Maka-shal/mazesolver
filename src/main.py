@@ -1,21 +1,17 @@
 
-from maze import labyrinthe, affiche_labyrinthe
-from solver import solveur_bfs
+import tkinter as tk
 
-# 1. Construire le labyrinthe
-grille = labyrinthe()
+from grafic_interfac import MazeSolver
 
-# 2. Définir le départ et l'arrivée
-depart = (24, 0)
-arrivee = (1, 36)
 
-# 3. Exécuter BFS
-resultat = solveur_bfs(grille, depart, arrivee)
+def main():
 
-# 4. Afficher le résultat
-if resultat is not None:
-    print("Chemin trouvé !")
-    print("Nombre de cases :", len(resultat))
-    print("Chemin :", resultat)
-else:
-    print("Aucun chemin trouvé.")
+    fenetre = tk.Tk()
+
+    application = MazeSolver(fenetre)
+
+    fenetre.mainloop()
+
+
+if __name__ == "__main__":
+    main()

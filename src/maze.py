@@ -1,5 +1,6 @@
 
 from collections import deque
+from random import randint
 
 def labyrinthe ():
     grille = [
@@ -79,7 +80,29 @@ def obtenir_voisins(labyrinthe, position):
                 voisins.append((nouvelle_ligne, nouvelle_colonne))
 
     return voisins
-   
+
+def generate_maze(rows, cols):
+
+    if rows < 2 or cols < 2:
+        raise ValueError("Les dimensions doivent être au moins 2.")
+
+    maze = []
+
+    for i in range(rows):
+        row = []
+
+        for j in range(cols):
+            cell = randint(0, 1)
+            row.append(cell)
+
+        maze.append(row)
+
+    maze[0][0] = 0
+    maze[rows - 1][cols - 1] = 0
+
+    return maze  
+
+generate_maze(2, 2) 
     
     
 
