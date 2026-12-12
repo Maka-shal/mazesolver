@@ -1,180 +1,99 @@
 
-# from collections import deque
-# from maze import obtenir_voisins
-
-
-# def reconstruire_chemin(predecesseur, arrivee):
-
-#     if arrivee not in predecesseur:
-#         return None
-
-#     chemin = []
-
-#     position = arrivee
-
-#     while position is not None:
-
-#         chemin.append(position)
-
-#         position = predecesseur[position]
-
-#     chemin.reverse()
-
-#     return chemin
-
-
-# def solveur_bfs(labyrinthe, depart, arrivee):
-
-#     # 1. Vérifier les positions
-#     nombre_lignes = len(labyrinthe)
-#     nombre_colonnes = len(labyrinthe[0])
-
-#     for ligne, colonne in (depart, arrivee):
-
-#         if not (0 <= ligne < nombre_lignes
-#                 and 0 <= colonne < nombre_colonnes):
-#             return None
-
-#         if labyrinthe[ligne][colonne] != "0":
-#             return None
-
-#     # 2. Initialiser la file
-#     file = deque([depart])
-
-#     # 3. Enregistrer les cases visitées
-#     visites = {depart}
-
-#     # 4. Enregistrer les prédécesseurs
-#     predecesseur = {depart: None}
-
-#     # 5. Explorer le labyrinthe
-#     while file:
-
-#         courant = file.popleft()
-
-#         # Vérifier si la sortie est trouvée
-#         if courant == arrivee:
-#             return reconstruire_chemin(predecesseur, arrivee)
-
-#         # Explorer les voisins accessibles
-#         voisins = obtenir_voisins(labyrinthe, courant)
-
-#         for voisin in voisins:
-
-#             if voisin not in visites:
-
-#                 visites.add(voisin)
-
-#                 predecesseur[voisin] = courant
-
-#                 file.append(voisin)
-
-#     # Aucun chemin trouvé
-#     return None
-
 from collections import deque
 
 
-def trouver_chemin(grille, depart, arrivee):
+def fwy(grille, a_posit, z_posit):
 
     if not grille or not grille[0]:
         raise ValueError("La grille est vide.")
 
-    lignes = len(grille)
-    colonnes = len(grille[0])
+    lign = len(grille)
+    colon = len(grille[0])
 
-    if any(len(ligne) != colonnes for ligne in grille):
+    if any(len(ligne) != colon for ligne in grille):
         raise ValueError("La grille doit être rectangulaire.")
 
-    def est_valide(position):
+    def is_vald(posit):
 
-        ligne, colonne = position
+        ligne, colonne = posit
 
         return (
-            0 <= ligne < lignes
-            and 0 <= colonne < colonnes
+            0 <= ligne < lign
+            and 0 <= colonne < colon
         )
 
-    def est_passage(position):
+    def is_pass(posit):
 
-        ligne, colonne = position
+        ligne, colonne = posit
 
         return grille[ligne][colonne] in (0, "0")
 
-    if not est_valide(depart):
+    if not is_vald(a_posit):
         raise ValueError("Départ invalide.")
 
-    if not est_valide(arrivee):
+    if not is_vald(z_posit):
         raise ValueError("Arrivée invalide.")
 
-    if not est_passage(depart):
+    if not is_pass(a_posit):
         raise ValueError("Le départ est sur un mur.")
 
-    if not est_passage(arrivee):
+    if not is_pass(z_posit):
         raise ValueError("L'arrivée est sur un mur.")
 
-    # BFS pour trouver le chemin le plus court
 
-    file = deque([depart])
+    file = deque([a_posit])
 
-    visites = {depart}
+    visit = {a_posit}
 
-    predecesseur = {
-        depart: None
+    prdcess = {
+        a_posit: None
     }
 
-    # Les quatre déplacements possibles.
-    directions = [
-        (-1, 0),  # Haut
-        (1, 0),   # Bas
-        (0, -1),  # Gauche
-        (0, 1)    # Droite
-    ]
+    directions = [(-1, 0),(1, 0),(0, -1),(0, 1)]
 
     while file:
 
-        position = file.popleft()
+        posit = file.popleft()
 
-        if position == arrivee:
+        if posit == z_posit:
             break
 
-        ligne, colonne = position
+        ligne, colonne = posit
 
         for dl, dc in directions:
 
-            voisin = (
+            v = (
                 ligne + dl,
                 colonne + dc
             )
 
             if (
-                est_valide(voisin)
-                and voisin not in visites
-                and est_passage(voisin)
+                is_vald(v)
+                and v not in visit
+                and is_pass(v)
             ):
 
-                visites.add(voisin)
+                visit.add(v)
 
-                predecesseur[voisin] = position
+                prdcess[v] = posit
 
-                file.append(voisin)
+                file.append(v)
 
 
-    if arrivee not in predecesseur:
+    if z_posit not in prdcess:
         return None
 
-    # Reconstruire le chemin.
 
-    chemin = []
+    wy = []
 
-    position = arrivee
+    posit = z_posit
 
-    while position is not None:
+    while posit is not None:
 
-        chemin.append(position)
+        wy.append(posit)
 
-        position = predecesseur[position]
+        posit = prdcess[posit]
 
-    chemin.reverse()
+    wy.reverse()
 
-    return chemin
+    return wy

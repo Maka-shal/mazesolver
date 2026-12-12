@@ -6,11 +6,11 @@ from grafic_interfac import MazeSolver
 
 def main():
 
-    fenetre = tk.Tk()
+    windw = tk.Tk()
 
-    application = MazeSolver(fenetre)
+    application = MazeSolver(windw)
 
-    fenetre.mainloop()
+    windw.mainloop()
 
 
 if __name__ == "__main__":

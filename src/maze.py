@@ -2,7 +2,7 @@
 from collections import deque
 from random import randint
 
-def labyrinthe ():
+def laby ():
     grille = [
     "1111111111111111111111111111111111111",
     "1010000010000000001000000010100000000",
@@ -33,53 +33,46 @@ def labyrinthe ():
     ]
     return grille
 
-def verification_grille (une_liste):
-    dim_lignes = len(une_liste)
-    dim_colonnes = len(une_liste[0])
+def verif_grille (list_gr):
+    dim_lign = len(list_gr)
+    dim_colon = len(list_gr[0])
 
-    print ("Dimensions de la grille : ", dim_lignes, "lignes et", dim_colonnes, "colonnes")
+    print ("Dimensions de la grille : ", dim_lign, "lignes et", dim_colon, "colonnes")
 
-def affiche_labyrinthe (une_liste):
-    for ligne in une_liste:
-        for case in ligne:
-            print (case ,end= "")
-        print ()
-
-
-# verification_grille(labyrinthe())
-# affiche_labyrinthe (labyrinthe())
+def affich_laby (list_gr):
+    for _ in list_gr:
+        for i in _:
+            print (i ,end= "")
+        
+# verif_grille(laby())
+# affich_laby (laby())
 
 
 
-def obtenir_voisins(labyrinthe, position):
+def acces_v (laby, posit):
 
-    ligne, colonne = position
+    lign, colon = posit
 
-    directions = [
-        (-1, 0),  # Haut
-        (1, 0),   # Bas
-        (0, -1),  # Gauche
-        (0, 1)    # Droite
-    ]
+    directions = [ (-1, 0),(1, 0),(0, -1),(0, 1) ]
 
-    voisins = []
+    v = []
 
-    nombre_lignes = len(labyrinthe)
-    nombre_colonnes = len(labyrinthe[0])
+    num_lign = len(laby)
+    num_colon = len(laby[0])
 
-    for dl, dc in directions:
+    for dl, dc in direct :
 
-        nouvelle_ligne = ligne + dl
-        nouvelle_colonne = colonne + dc
+        new_lign = lign + dl
+        new_colon = colon + dc
 
-        if (0 <= nouvelle_ligne < nombre_lignes
-            and 0 <= nouvelle_colonne < nombre_colonnes):
+        if (0 <= new_lign < num_lign
+            and 0 <= new_colon < num_colon):
 
-            if labyrinthe[nouvelle_ligne][nouvelle_colonne] == "0":
+            if laby[new_lign][new_colon] == "0":
 
-                voisins.append((nouvelle_ligne, nouvelle_colonne))
+                v.append((new_lign, new_colon))
 
-    return voisins
+    return v
 
 def generate_maze(rows, cols):
 

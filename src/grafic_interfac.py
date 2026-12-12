@@ -2,73 +2,73 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-from solver import trouver_chemin
+from solver import fway
 
 
 class MazeSolver:
 
-    def __init__(self, fenetre):
+    def __init__(self, windw):
 
-        self.fenetre = fenetre
+        self.windw = windw
 
-        self.fenetre.title("Maze Solver - Recherche de chemin")
-        self.fenetre.geometry("1000x750")
-        self.fenetre.minsize(700, 500)
+        self.windw.title("Maze Solver - Recherche de chemin")
+        self.windw.geometry("1000x750")
+        self.windw.minsize(700, 500)
 
-        self.taille_cellule = 25
+        self.t_cell = 25
 
-        self.grille = []
-        self.lignes = 0
-        self.colonnes = 0
+        self.grill = []
+        self.lign = 0
+        self.colon = 0
 
-        self.depart = None
-        self.arrivee = None
+        self.a_posit = None
+        self.z_posit = None
 
-        self.chemin = []
+        self.wy = []
 
         self.mode = tk.StringVar(value="mur")
 
-        self.construire_interface()
+        self.const_interf()
 
-    def construire_interface(self):
+    def const_interf(self):
 
         titre = ttk.Label(
-            self.fenetre,
+            self.windw,
             text="MAZE SOLVER",
             font=("Arial", 22, "bold")
         )
 
         titre.pack(pady=10)
 
-        panneau = ttk.Frame(self.fenetre)
-        panneau.pack(pady=10)
+        ppnn = ttk.Frame(self.windw)
+        ppnn.pack(pady=10)
 
-        ttk.Label(panneau, text="Lignes :").grid(
+        ttk.Label(ppnn, text="lign :").grid(
             row=0, column=0, padx=5
         )
 
-        self.entree_lignes = ttk.Entry(panneau, width=7)
-        self.entree_lignes.insert(0, "15")
-        self.entree_lignes.grid(row=0, column=1, padx=5)
+        self.entree_lign = ttk.Entry(ppnn, width=7)
+        self.entree_lign.insert(0, "15")
+        self.entree_lign.grid(row=0, column=1, padx=5)
 
-        ttk.Label(panneau, text="Colonnes :").grid(
+        ttk.Label(ppnn, text="colon :").grid(
             row=0, column=2, padx=5
         )
 
-        self.entree_colonnes = ttk.Entry(panneau, width=7)
-        self.entree_colonnes.insert(0, "20")
-        self.entree_colonnes.grid(row=0, column=3, padx=5)
+        self.entree_colon = ttk.Entry(ppnn, width=7)
+        self.entree_colon.insert(0, "20")
+        self.entree_colon.grid(row=0, column=3, padx=5)
 
-        bouton_creer = ttk.Button(
-            panneau,
+        bouton_creat = ttk.Button(
+            ppnn,
             text="Créer la grille",
-            command=self.creer_grille
+            command=self.creat_grill
         )
 
-        bouton_creer.grid(row=0, column=4, padx=5)
+        bouton_creat.grid(row=0, column=4, padx=5)
 
         modes = ttk.LabelFrame(
-            self.fenetre,
+            self.windw,
             text="Outils de dessin"
         )
 
@@ -76,9 +76,9 @@ class MazeSolver:
 
         outils = [
             ("Mur", "mur"),
-            ("Passage", "passage"),
-            ("Départ", "depart"),
-            ("Arrivée", "arrivee")
+            ("Passage", "pass"),
+            ("Départ", "a_posit"),
+            ("Arrivée", "z_posit")
         ]
 
         for texte, valeur in outils:
@@ -90,30 +90,30 @@ class MazeSolver:
                 value=valeur
             ).pack(side=tk.LEFT, padx=10, pady=5)
 
-        boutons = ttk.Frame(self.fenetre)
+        boutons = ttk.Frame(self.windw)
         boutons.pack(pady=5)
 
         ttk.Button(
             boutons,
             text="Résoudre",
-            command=self.resoudre
+            command=self.ress
         ).pack(side=tk.LEFT, padx=5)
 
         ttk.Button(
             boutons,
             text="Réinitialiser",
-            command=self.reinitialiser
+            command=self.reinit
         ).pack(side=tk.LEFT, padx=5)
 
         self.message = ttk.Label(
-            self.fenetre,
+            self.windw,
             text="Crée une grille pour commencer.",
             font=("Arial", 11)
         )
 
         self.message.pack(pady=5)
 
-        cadre = ttk.Frame(self.fenetre)
+        cadre = ttk.Frame(self.windw)
         cadre.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
 
         self.canvas = tk.Canvas(
@@ -149,17 +149,17 @@ class MazeSolver:
 
         self.canvas.bind(
             "<Button-1>",
-            self.cliquer_cellule
+            self.clic_cell
         )
 
-    def creer_grille(self):
+    def creat_grill(self):
 
         try:
 
-            lignes = int(self.entree_lignes.get())
-            colonnes = int(self.entree_colonnes.get())
+            lign = int(self.entree_lign.get())
+            colon = int(self.entree_colon.get())
 
-            if not (2 <= lignes <= 60 and 2 <= colonnes <= 60):
+            if not (2 <= lign <= 60 and 2 <= colon <= 60):
                 raise ValueError
 
         except ValueError:
@@ -171,160 +171,159 @@ class MazeSolver:
 
             return
 
-        self.lignes = lignes
-        self.colonnes = colonnes
+        self.lign = lign
+        self.colon = colon
 
-        self.grille = [
-            [0 for _ in range(colonnes)]
-            for _ in range(lignes)
+        self.grill = [
+            [0 for _ in range(colon)]
+            for _ in range(lign)
         ]
 
-        self.depart = None
-        self.arrivee = None
-        self.chemin = []
+        self.a_posit = None
+        self.z_posit = None
+        self.wy = []
 
-        self.dessiner_grille()
+        self.drw_grill()
 
         self.message.config(
-            text="Grille créée. Choisis les outils pour dessiner."
+            text="grille créée. Choisis les outils pour dessiner."
         )
 
-    def dessiner_grille(self):
+    def drw_grill(self):
 
         self.canvas.delete("all")
 
-        taille = self.taille_cellule
+        tail = self.t_cell
 
-        for ligne in range(self.lignes):
+        for ligne in range(self.lign):
 
-            for colonne in range(self.colonnes):
+            for colonne in range(self.colon):
 
-                x1 = colonne * taille
-                y1 = ligne * taille
+                x1 = colonne * tail
+                y1 = ligne * tail
 
-                x2 = x1 + taille
-                y2 = y1 + taille
+                x2 = x1 + tail
+                y2 = y1 + tail
 
-                couleur = "white"
+                clr = "white"
 
-                if self.grille[ligne][colonne] == 1:
-                    couleur = "black"
+                if self.grill[ligne][colonne] == 1:
+                    clr = "black"
 
-                if (ligne, colonne) in self.chemin:
-                    couleur = "lightgreen"
+                if (ligne, colonne) in self.wy:
+                    clr = "lightgreen"
 
-                if (ligne, colonne) == self.depart:
-                    couleur = "dodgerblue"
+                if (ligne, colonne) == self.a_posit:
+                    clr = "dodgerblue"
 
-                if (ligne, colonne) == self.arrivee:
-                    couleur = "tomato"
+                if (ligne, colonne) == self.z_posit:
+                    clr = "tomato"
 
                 self.canvas.create_rectangle(
                     x1, y1, x2, y2,
-                    fill=couleur,
+                    fill=clr,
                     outline="gray"
                 )
 
-        largeur = self.colonnes * taille
-        hauteur = self.lignes * taille
+        largeur = self.colon * tail
+        hauteur = self.lign * tail
 
         self.canvas.configure(
             scrollregion=(0, 0, largeur, hauteur)
         )
 
-    def cliquer_cellule(self, event):
+    def clic_cell(self, event):
 
-        if not self.grille:
+        if not self.grill:
             return
 
         x = self.canvas.canvasx(event.x)
         y = self.canvas.canvasy(event.y)
 
-        colonne = int(x // self.taille_cellule)
-        ligne = int(y // self.taille_cellule)
+        colonne = int(x // self.t_cell)
+        ligne = int(y // self.t_cell)
 
         if not (
-            0 <= ligne < self.lignes
-            and 0 <= colonne < self.colonnes
+            0 <= ligne < self.lign
+            and 0 <= colonne < self.colon
         ):
             return
 
-        position = (ligne, colonne)
+        posit = (ligne, colonne)
 
         mode = self.mode.get()
 
         if mode == "mur":
 
-            self.grille[ligne][colonne] = 1
+            self.grill[ligne][colonne] = 1
 
-            if position == self.depart:
-                self.depart = None
+            if posit == self.a_posit:
+                self.a_posit = None
 
-            if position == self.arrivee:
-                self.arrivee = None
+            if posit == self.z_posit:
+                self.z_posit = None
 
-        elif mode == "passage":
+        elif mode == "pass":
 
-            self.grille[ligne][colonne] = 0
+            self.grill[ligne][colonne] = 0
 
-        elif mode == "depart":
+        elif mode == "a_posit":
 
-            if self.grille[ligne][colonne] == 1:
+            if self.grill[ligne][colonne] == 1:
                 self.message.config(
                     text="Le départ doit être sur un passage."
                 )
                 return
 
-            self.depart = position
+            self.a_posit = posit
 
-        elif mode == "arrivee":
+        elif mode == "z_posit":
 
-            if self.grille[ligne][colonne] == 1:
+            if self.grill[ligne][colonne] == 1:
                 self.message.config(
                     text="L'arrivée doit être sur un passage."
                 )
                 return
 
-            self.arrivee = position
+            self.z_posit = posit
 
-        self.chemin = []
+        self.wy = []
 
-        self.dessiner_grille()
+        self.drw_grill()
 
-        self.message.config(text="Grille modifiée.")
+        self.message.config(text="grille modifiée.")
 
-    def resoudre(self):
+    def ress(self):
 
-        if not self.grille:
+        if not self.grill:
             messagebox.showwarning(
                 "Attention",
                 "Crée d'abord une grille."
             )
             return
 
-        if self.depart is None or self.arrivee is None:
+        if self.a_posit is None or self.z_posit is None:
             messagebox.showwarning(
                 "Attention",
                 "Sélectionne un départ et une arrivée."
             )
             return
 
-        dl, dc = self.depart
-        al, ac = self.arrivee
+        dl, dc = self.a_posit
+        al, ac = self.z_posit
 
-        self.grille[dl][dc] = 0
-        self.grille[al][ac] = 0
+        self.grill[dl][dc] = 0
+        self.grill[al][ac] = 0
 
-        # Appeler l'algorithme BFS.
-        resultat = trouver_chemin(
-            self.grille,
-            self.depart,
-            self.arrivee
+        resultat = fway(
+            self.grill,
+            self.a_posit,
+            self.z_posit
         )
 
-        self.chemin = resultat if resultat is not None else []
+        self.wy = resultat if resultat is not None else []
 
-        self.dessiner_grille()
+        self.drw_grill()
 
         if resultat is None:
 
@@ -337,26 +336,26 @@ class MazeSolver:
             nombre_deplacements = len(resultat) - 1
 
             self.message.config(
-                text=f"Chemin trouvé ! {nombre_deplacements} déplacements."
+                text=f"chemin trouvé ! {nombre_deplacements} déplacements."
             )
 
 
-    def reinitialiser(self):
+    def reinit(self):
 
-        if not self.grille:
+        if not self.grill:
             return
 
-        self.grille = [
-            [0 for _ in range(self.colonnes)]
-            for _ in range(self.lignes)
+        self.grill = [
+            [0 for _ in range(self.colon)]
+            for _ in range(self.lign)
         ]
 
-        self.depart = None
-        self.arrivee = None
-        self.chemin = []
+        self.a_posit = None
+        self.z_posit = None
+        self.wy = []
 
-        self.dessiner_grille()
+        self.drw_grill()
 
         self.message.config(
-            text="Grille réinitialisée."
+            text="grille réinitialisée."
         )
