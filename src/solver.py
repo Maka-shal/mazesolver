@@ -2,7 +2,7 @@
 from collections import deque
 
 
-def fwy(grille, a_posit, z_posit):
+def fway(grille, a_posit, z_posit):
 
     if not grille or not grille[0]:
         raise ValueError("La grille est vide.")
